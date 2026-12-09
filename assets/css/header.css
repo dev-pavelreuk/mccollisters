@@ -25,9 +25,11 @@
 	box-shadow: 0 15px 38px rgba(0, 0, 0, 0.1);
 }
 
-/* Slide up out of view while scrolling down; eases back in on scroll up. */
-.site-header.is-sticky.is-hidden {
-	transform: translateY(-100%);
+/* The header stays pinned (it no longer hides on scroll-down), so in-page
+   anchor jumps must land below it. --mcc-header-bottom is set live by
+   navigation.js; per-target scroll-margin-top values add on top of this. */
+html {
+	scroll-padding-top: var(--mcc-header-bottom, 100px);
 }
 
 /* Sit below the WordPress admin bar when logged in (desktop). */
@@ -663,8 +665,8 @@ body::before {
 	padding: 10px 20px;
 	overflow: hidden;
 	border-radius: 15px;
-	color: var(--color-white);
-	background: var(--color-black);
+	color: var(--color-black);
+	background: var(--color-brand-yellow);
 	font-family: var(--font-heading);
 	font-size: 12px;
 	font-weight: 700;
@@ -680,8 +682,8 @@ body::before {
 
 .site-header__cta:hover,
 .site-header__cta:focus-visible {
-	color: var(--color-black);
-	background: #ffc600;
+	color: var(--color-white);
+	background: var(--color-black);
 }
 
 .site-header__toggle {
