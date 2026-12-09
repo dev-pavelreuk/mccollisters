@@ -198,7 +198,7 @@ $faqs = [
     <!-- Quote banner (external embed) overlapping the hero -->
     <div class="svc-quote">
         <div class="svc-quote__inner">
-            <iframe id="mcc-banner-quote-embed" src="https://dogqvekvr5n1p.cloudfront.net/public/banner-quote" title="McCollister&#039;s Banner Quote" scrolling="no" loading="eager" class="skip-lazy" data-skip-lazy="true" data-nitro-exclude="true"></iframe>
+            <iframe id="mcc-banner-quote-embed" src="https://auto.mccollisters.com/public/banner-quote" title="McCollister&#039;s Banner Quote" scrolling="no" loading="eager" class="skip-lazy" data-skip-lazy="true" data-nitro-exclude="true"></iframe>
         </div>
     </div>
     <script>

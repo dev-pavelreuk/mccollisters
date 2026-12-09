@@ -190,7 +190,7 @@ $faqs = [
     <!-- Quote banner (external embed) overlapping the hero -->
     <div class="svc-quote">
         <div class="svc-quote__inner">
-            <iframe id="mcc-banner-quote-embed" src="https://dogqvekvr5n1p.cloudfront.net/public/banner-quote" title="McCollister&#039;s Banner Quote" scrolling="no" loading="eager" class="skip-lazy" data-skip-lazy="true" data-nitro-exclude="true"></iframe>
+            <iframe id="mcc-banner-quote-embed" src="https://auto.mccollisters.com/public/banner-quote" title="McCollister&#039;s Banner Quote" scrolling="no" loading="eager" class="skip-lazy" data-skip-lazy="true" data-nitro-exclude="true"></iframe>
         </div>
     </div> 
     <script>
@@ -362,7 +362,7 @@ $faqs = [
             <!-- Quote banner again -->
             <div class="svc-quote svc-quote--inline">
                 <div class="svc-quote__inner">
-                    <iframe class="mcc-quote-2 skip-lazy" src="https://dogqvekvr5n1p.cloudfront.net/public/banner-quote" title="McCollister&#039;s Banner Quote" scrolling="no" loading="eager" data-skip-lazy="true" data-nitro-exclude="true"></iframe>
+                    <iframe class="mcc-quote-2 skip-lazy" src="https://auto.mccollisters.com/public/banner-quote" title="McCollister&#039;s Banner Quote" scrolling="no" loading="eager" data-skip-lazy="true" data-nitro-exclude="true"></iframe>
                 </div>
             </div>
         </div>

@@ -65,7 +65,7 @@
 	const TRACK_DOWNLOADS = false;
 
 	/** Origin of the auto-transport quote/book iframe (see page-auto-transport.php). */
-	const BOOKING_ORIGIN = "https://dogqvekvr5n1p.cloudfront.net";
+	const BOOKING_ORIGIN = "https://auto.mccollisters.com";
 
 	/** Set to true in the console to log every dataLayer push while testing. */
 	window.mccTrackingDebug = window.mccTrackingDebug || false;
