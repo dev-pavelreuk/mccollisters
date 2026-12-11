@@ -876,6 +876,8 @@
     font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 700;
+    /* Now an h4: keep the paragraph line-height it had, not the h4 default. */
+    line-height: var(--body-line-height);
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--color-dark);

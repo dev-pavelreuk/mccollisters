@@ -292,7 +292,7 @@ $faqs = [
                     <img src="<?php echo esc_url($features['image']); ?>" alt="" loading="lazy" decoding="async">
                 </div>
                 <div class="svc-features__body">
-                    <h2 class="svc-features__title"><?php echo esc_html($features['title']); ?></h2>
+                    <h3 class="svc-avcaps__list-title"><?php echo esc_html($features['title']); ?></h3>
                     <p class="svc-features__text"><?php echo esc_html($features['text']); ?></p>
                     <ul class="svc-features__list">
                         <?php foreach ($features['items'] as $item) : ?>
@@ -310,9 +310,9 @@ $faqs = [
     <!-- Warehouse management system -->
     <section class="svc-section svc-wms">
         <div class="svc-section__inner">
-            <h2 class="svc-wms__title"><?php echo esc_html($wms['title']); ?></h2>
+            <h3 class="svc-avcaps__list-title"><?php echo esc_html($wms['title']); ?></h3>
             <p class="svc-wms__text"><?php echo wp_kses($wms['text'], ['strong' => []]); ?></p>
-            <p class="svc-wms__label"><?php echo esc_html($wms['label']); ?></p>
+            <h4 class="svc-wms__label"><?php echo esc_html($wms['label']); ?></h4>
             <ul class="svc-wms__benefits">
                 <?php foreach ($wms['benefits'] as $benefit) : ?>
                     <li>
