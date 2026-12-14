@@ -247,27 +247,10 @@
     pointer-events: none;
 }
 
-/* The rotating word: outlined (transparent fill, white stroke). Start-aligned
-   so its box is only as wide as the letters typed so far -- hero.js measures
-   it to move "Matters" alongside. */
+/* The rotating word: outlined (transparent fill, white stroke). */
 .home-hero__typed {
-    justify-self: start;
     color: transparent;
     -webkit-text-stroke: 1.5px var(--color-white);
-}
-
-/* "Matters" follows the typed word. The slot above keeps its reserved width,
-   so nothing reflows (no CLS); hero.js slides this word with a transform to
-   close the gap. Transforms need a non-inline box. */
-.home-hero__title-part--after {
-    display: inline-block;
-    transition: transform 0.15s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .home-hero__title-part--after {
-        transition: none;
-    }
 }
 
 /* While the word is mid-delete (empty), keep its line from collapsing so the

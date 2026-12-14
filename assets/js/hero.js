@@ -69,32 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		return;
 	}
 
-	// Slide "Matters" so it sits right after the word as it is typed. The slot
-	// keeps the widest word's width (no layout shift); only a transform moves,
-	// and only when "Matters" is on the same line as the word (on phones the
-	// headline stacks onto three lines and it stays put).
-	const slot = target.closest(".home-hero__typed-slot");
-	const after = document.querySelector(".home-hero__title-part--after");
-
-	const followWord = () => {
-		if (!slot || !after) {
-			return;
-		}
-
-		const slotBox = slot.getBoundingClientRect();
-		const sameLine =
-			Math.abs(after.getBoundingClientRect().top - slotBox.top) < slotBox.height / 2;
-		const gap = slotBox.width - target.getBoundingClientRect().width;
-
-		after.style.transform =
-			sameLine && gap > 0.5 ? `translateX(${-gap}px)` : "";
-	};
-
-	window.addEventListener("resize", followWord, { passive: true });
-
 	// Respect the visitor's motion preference — leave the static default word.
 	if (reduceMotion) {
-		followWord();
 		return;
 	}
 
@@ -109,7 +85,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	let deleting = false;
 
 	target.textContent = "";
-	followWord();
 
 	const step = () => {
 		const word = words[wordIndex];
@@ -117,7 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (deleting) {
 			charIndex -= 1;
 			target.textContent = word.slice(0, charIndex);
-			followWord();
 
 			if (charIndex === 0) {
 				deleting = false;
@@ -132,7 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		charIndex += 1;
 		target.textContent = word.slice(0, charIndex);
-		followWord();
 
 		if (charIndex === word.length) {
 			deleting = true;

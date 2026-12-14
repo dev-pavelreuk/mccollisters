@@ -67,7 +67,7 @@ get_header();
                                 <?php endforeach; ?>
                             </span>
                         </span>
-                        <span class="home-hero__title-part home-hero__title-part--after"><?php esc_html_e('Matters', 'mccollisters'); ?></span>
+                        <span class="home-hero__title-part"><?php esc_html_e('Matters', 'mccollisters'); ?></span>
                     </span>
                     <span class="screen-reader-text"><?php esc_html_e('When timing, safety, agility, security, scaling and precision matter.', 'mccollisters'); ?></span>
                 </h1>
