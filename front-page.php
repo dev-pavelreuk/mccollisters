@@ -43,7 +43,12 @@ get_header();
         <?php endif; ?>
         <div class="container home-hero__inner">
             <div class="home-hero__content">
-                <h1 class="home-hero__title">
+                <?php
+                /* Animated headline. A <p>, not the page's h1: the static h1
+                   ("Transportation, Warehousing, ...") sits under the buttons.
+                   The .h1 class keeps the global h1 type, so it looks the same. */
+                ?>
+                <p class="home-hero__title h1">
                     <?php // Visual, animated version — hidden from assistive tech, which reads the static phrase below. ?>
                     <span aria-hidden="true">
                         <span class="home-hero__title-part"><?php esc_html_e('When', 'mccollisters'); ?></span>
@@ -70,7 +75,7 @@ get_header();
                         <span class="home-hero__title-part home-hero__title-part--after"><?php esc_html_e('Matters', 'mccollisters'); ?></span>
                     </span>
                     <span class="screen-reader-text"><?php esc_html_e('When timing, safety, agility, security, scaling and precision matter.', 'mccollisters'); ?></span>
-                </h1>
+                </p>
 
                 <p class="home-hero__lead"><?php esc_html_e('Backed by more than 80 years of experience, McCollister’s delivers hands-on, dependable solutions customized for your needs.', 'mccollisters'); ?></p>
 
@@ -85,11 +90,7 @@ get_header();
                     </a>
                 </div>
 
-                <ul class="home-hero__tags">
-                    <li><a href="<?php echo esc_url(home_url('/transportation/')); ?>"><?php esc_html_e('Transportation', 'mccollisters'); ?></a></li>
-                    <li><a href="<?php echo esc_url(home_url('/warehousing/')); ?>"><?php esc_html_e('Warehousing', 'mccollisters'); ?></a></li>
-                    <li><a href="<?php echo esc_url(home_url('/logistics/')); ?>"><?php esc_html_e('Logistics', 'mccollisters'); ?></a></li>
-                </ul>
+                <h1 class="home-hero__heading"><?php esc_html_e('Transportation, Warehousing, Logistics & Installation', 'mccollisters'); ?></h1>
             </div>
 
             <?php // Pinned to the bottom-right corner, independent of the centered content. ?>
