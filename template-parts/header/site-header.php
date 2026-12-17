@@ -67,7 +67,7 @@ if (!defined('ABSPATH')) {
 			<a
 				class="site-header__account"
 				href="https://mccollisters.vendors.striven.com/account/sign-in?ReturnUrl=%2F"
-				aria-label="<?php esc_attr_e('Customer account', 'mccollisters'); ?>"
+				aria-label="<?php esc_attr_e('Driver Portal', 'mccollisters'); ?>"
 			>
 				<?php echo mcc_icon('user'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 			</a>

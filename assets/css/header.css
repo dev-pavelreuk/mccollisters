@@ -607,7 +607,7 @@ body::before {
 }
 
 .site-header__account::before {
-	content: "Drive Portal";
+	content: "Driver Portal";
 	position: absolute;
 	left: 50%;
 	bottom: calc(100% + 5px);
@@ -861,7 +861,7 @@ body::before {
 		background: transparent;
 	}
 
-	/* Keep the Drive Portal icon visible, sitting just left of the toggle.
+	/* Keep the Driver Portal icon visible, sitting just left of the toggle.
 	   (The CTA inside is already hidden below 1180px and lives in the panel.)
 	   Ordering is explicit because .site-header__actions comes after the
 	   toggle in the DOM. */
