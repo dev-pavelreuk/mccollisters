@@ -5534,41 +5534,6 @@ a.svc-creds__logo:focus-visible .svc-creds__bbb svg {
     }
 }
 
-/* Single post print: strip the site chrome (header, footer, sidebar, share/back
-   /prev-next controls, CTA cards, cookie banner) and print only the article —
-   title + body — full width. Triggered by the print share button (window.print). */
-@media print {
-    body.single .site-header,
-    body.single .site-footer,
-    body.single .blog__sidebar,
-    body.single .single-post__back,
-    body.single .single-post__share,
-    body.single .single-post__nav,
-    body.single .cta-cards,
-    #cmplz-cookiebanner-container,
-    .cmplz-cookiebanner {
-        display: none !important;
-    }
-
-    /* Collapse the two-column grid so the article fills the page. */
-    body.single .blog__inner {
-        display: block;
-    }
-
-    body.single .svc-section.single-post {
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    body.single .single-post,
-    body.single .single-post__head,
-    body.single .single-post__main {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-    }
-}
-
 /* --- Press & Media page --------------------------------------------------- */
 .press__list {
     margin: 0;
@@ -8044,5 +8009,198 @@ body.search .blog-search__btn {
     .svc-caps__title,
     .hist-slider__title {
         font-size: clamp(1em, 5.6vw, 1.55em);
+    }
+}
+
+/* ==========================================================================
+   Single post — print / Save as PDF
+   The print share button calls window.print(). Lays the article out as a clean
+   branded document: logo on top, title, sub-head, date + category, image,
+   intro, body and the dark closing card. Site chrome and controls are dropped.
+   Sits at the end of the file so it overrides the screen rules above.
+   ========================================================================== */
+@page {
+    size: auto;
+    margin: 0.6in 0.65in;
+}
+
+@media print {
+    body.single {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Drop the site chrome and every interactive control. */
+    body.single .site-header__toggle,
+    body.single .site-navigation,
+    body.single .site-header__actions,
+    body.single .site-footer,
+    body.single .blog__sidebar,
+    body.single .single-post__back,
+    body.single .single-post__share,
+    body.single .single-post__nav,
+    body.single .cta-cards,
+    body.single #wpadminbar,
+    #cmplz-cookiebanner-container,
+    .cmplz-cookiebanner,
+    .cmplz-manage-consent {
+        display: none !important;
+    }
+
+    /* Header keeps only the logo, as a letterhead above the article. */
+    body.single .site-header {
+        display: block !important;
+        position: static !important;
+        transform: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        border: 0 !important;
+        margin: 0 0 0.3in !important;
+        padding: 0 0 0.15in !important;
+        border-bottom: 2px solid var(--color-primary) !important;
+    }
+
+    body.single .site-header__inner {
+        display: block !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    body.single .site-header__branding .custom-logo,
+    body.single .site-header__branding .custom-logo img {
+        display: block;
+        width: 2.1in !important;
+        height: auto !important;
+        max-width: none !important;
+    }
+
+    /* One full-width column. */
+    body.single .svc-section.single-post,
+    body.single .svc-section.single-post .svc-section__inner {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    body.single .blog__inner {
+        display: block !important;
+    }
+
+    body.single .single-post__head,
+    body.single .single-post__main {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Title block. */
+    body.single .single-post__title {
+        margin: 0 0 12pt;
+        font-size: 26pt;
+        line-height: 1.1;
+    }
+
+    body.single .single-post__subhead {
+        margin: 0 0 12pt;
+        font-size: 13pt;
+        line-height: 1.3;
+    }
+
+    body.single .single-post__meta {
+        padding: 8pt 0 0;
+        font-size: 9pt;
+    }
+
+    body.single .single-post__cat {
+        color: var(--color-dark);
+        text-decoration: none;
+    }
+
+    /* Featured image: shorter, so the intro starts on page one. */
+    body.single .single-post__media {
+        margin: 16pt 0 0;
+        border-radius: 10px;
+        break-inside: avoid;
+    }
+
+    body.single .single-post__media img {
+        max-height: 3.4in;
+    }
+
+    body.single .single-post__excerpt {
+        margin: 18pt 0 0;
+    }
+
+    body.single .single-post__excerpt p {
+        font-size: 17pt;
+        line-height: 1.15;
+        letter-spacing: -0.3px;
+    }
+
+    /* Body copy. */
+    body.single .post-content {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: var(--color-dark);
+    }
+
+    body.single .post-content p,
+    body.single .post-content li {
+        orphans: 3;
+        widows: 3;
+    }
+
+    body.single .post-content h2 {
+        margin: 22pt 0 10pt;
+        font-size: 19pt;
+        line-height: 1.12;
+        letter-spacing: -0.4px;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    body.single .post-content h3 {
+        margin: 16pt 0 6pt;
+        font-size: 13pt;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    body.single .post-content :is(img, figure, blockquote, table) {
+        break-inside: avoid;
+    }
+
+    body.single .post-content img {
+        max-height: 4in;
+        width: auto;
+        max-width: 100%;
+    }
+
+    /* Headings animate in letter by letter on scroll; headings never scrolled
+       into view would otherwise print blank. Show every letter at rest. */
+    .mcc-reveal__letter {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .mcc-reveal__word {
+        overflow: visible !important;
+    }
+
+    /* Closing card keeps its dark background and starts on a fresh page if it
+       would otherwise split across two. */
+    body.single .single-post__closing {
+        margin-top: 24pt;
+        padding: 22pt 26pt;
+        border-radius: 14px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    body.single .single-post__closing h2 {
+        margin: 0 0 12pt;
     }
 }
