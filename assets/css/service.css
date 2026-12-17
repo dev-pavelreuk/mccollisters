@@ -8190,17 +8190,27 @@ body.search .blog-search__btn {
         overflow: visible !important;
     }
 
-    /* Closing card keeps its dark background and starts on a fresh page if it
-       would otherwise split across two. */
+    /* Closing card prints as a light panel with dark type and a blue rule on
+       the left. The dark on-screen card turned grey and faint when the browser
+       skipped backgrounds (Safari's default), and forcing a long card onto one
+       page left a blank gap, so it may flow across pages. */
     body.single .single-post__closing {
         margin-top: 24pt;
-        padding: 22pt 26pt;
-        border-radius: 14px;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        padding: 16pt 20pt;
+        border-radius: 0;
+        border-left: 4pt solid var(--color-primary);
+        background: #f2f4f7 !important;
+        color: var(--color-dark) !important;
+        break-inside: auto;
+        page-break-inside: auto;
     }
 
     body.single .single-post__closing h2 {
-        margin: 0 0 12pt;
+        margin: 0 0 10pt;
+        color: var(--color-primary) !important;
+    }
+
+    body.single .single-post__closing :is(p, li, a, strong) {
+        color: var(--color-dark) !important;
     }
 }
