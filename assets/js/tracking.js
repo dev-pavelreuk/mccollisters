@@ -55,6 +55,7 @@
 		newsletter: "newsletter_subscribe",  // new
 		video:      "video_play",            // replaces the legacy `youtube` action
 		bookOrder:  "book_order_submission",
+		lead:       "generate_lead",         // GA4 recommended event
 	};
 
 	/**
@@ -337,11 +338,15 @@
 	/**
 	 * Auto-transport quote/book iframe.
 	 *
-	 * The embed already postMessages layout events (height, scroll). We do not
-	 * yet know the message shape it sends on a completed booking, so match the
-	 * likely candidates and log anything unrecognised while debug is on — that
-	 * log is how we find the real payload to match on.
+	 * The embed postMessages layout events (mcc-quote-embed:resize,
+	 * mcc-quote-embed:scroll-into-view) and, once a quote is created,
+	 * mcc-quote-embed:lead, which becomes a GA4 generate_lead event.
+	 * Booking messages are not defined yet, so match the likely candidates and
+	 * log anything unrecognised while debug is on — that log is how we find the
+	 * real payload to match on.
 	 */
+	let lastLeadAt = 0;
+
 	window.addEventListener("message", (event) => {
 		if (event.origin !== BOOKING_ORIGIN) {
 			return;
@@ -350,6 +355,30 @@
 		const data = event.data;
 
 		if (!data) {
+			return;
+		}
+
+		// A quote was created inside the embed: the app sends this once the
+		// "Your Quote is Ready" page loads, only when it is framed. Record it as
+		// a GA4 lead, tagged with the page the visitor was on (/oems/,
+		// /dealers/, /individuals/ or /auto-transport/).
+		if (data.type === "mcc-quote-embed:lead") {
+			const now = Date.now();
+
+			// Guard against a double send of the same quote (e.g. a re-render
+			// of the confirmation page); a later quote still counts.
+			if (now - lastLeadAt < 5000) {
+				return;
+			}
+
+			lastLeadAt = now;
+
+			push(EVENTS.lead, {
+				lead_source: "auto_quote_embed",
+				form_name: "banner_quote",
+				form_page: window.location.pathname,
+			});
+
 			return;
 		}
 
