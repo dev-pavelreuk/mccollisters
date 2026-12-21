@@ -8014,31 +8014,46 @@ body.search .blog-search__btn {
 
 /* ==========================================================================
    Single post — print / Save as PDF
-   The print share button calls window.print(). Lays the article out as a clean
-   branded document: logo on top, title, sub-head, date + category, image,
-   intro, body and the dark closing card. Site chrome and controls are dropped.
+   The print share button calls window.print(). The printout matches the
+   article PDFs McCollister's sends out (e.g. "Common Fitness Installation
+   Pitfalls"): US Letter, 1in side margins, no photo or site chrome; a thin
+   uppercase title, bold sub-head and black rule; a blue bold intro; small bold
+   uppercase section headings; a blue closing heading; and the McCollister's
+   logo at the bottom left of every page.
    Sits at the end of the file so it overrides the screen rules above.
    ========================================================================== */
 @page {
-    size: auto;
-    margin: 0.6in 0.65in;
+    size: letter;
+    margin: 1in 1in 1.1in;
+
+    /* Logo at the bottom left of every page (Chrome, Edge). Safari has no
+       page margin boxes; see the @supports block at the end. */
+    @bottom-left {
+        content: "";
+        width: 1.2in;
+        height: 0.16in;
+        margin-top: 0.42in;
+        vertical-align: top;
+        background: url("../images/print/mccollisters-logo.png") no-repeat left top / 1.2in auto;
+    }
 }
 
 @media print {
     body.single {
+        margin: 0 !important;
+        padding: 0 !important;
         background: #fff !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
-    /* Drop the site chrome and every interactive control. */
-    body.single .site-header__toggle,
-    body.single .site-navigation,
-    body.single .site-header__actions,
+    /* Everything that is not the article text. */
+    body.single .site-header,
     body.single .site-footer,
     body.single .blog__sidebar,
     body.single .single-post__back,
-    body.single .single-post__share,
+    body.single .single-post__meta,
+    body.single .single-post__media,
     body.single .single-post__nav,
     body.single .cta-cards,
     body.single #wpadminbar,
@@ -8048,35 +8063,8 @@ body.search .blog-search__btn {
         display: none !important;
     }
 
-    /* Header keeps only the logo, as a letterhead above the article. */
-    body.single .site-header {
-        display: block !important;
-        position: static !important;
-        transform: none !important;
-        box-shadow: none !important;
-        background: #fff !important;
-        border: 0 !important;
-        margin: 0 0 0.3in !important;
-        padding: 0 0 0.15in !important;
-        border-bottom: 2px solid var(--color-primary) !important;
-    }
-
-    body.single .site-header__inner {
-        display: block !important;
-        min-height: 0 !important;
-        padding: 0 !important;
-        max-width: none !important;
-    }
-
-    body.single .site-header__branding .custom-logo,
-    body.single .site-header__branding .custom-logo img {
-        display: block;
-        width: 2.1in !important;
-        height: auto !important;
-        max-width: none !important;
-    }
-
     /* One full-width column. */
+    body.single .site-main,
     body.single .svc-section.single-post,
     body.single .svc-section.single-post .svc-section__inner {
         margin: 0 !important;
@@ -8093,79 +8081,110 @@ body.search .blog-search__btn {
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 !important;
+        padding: 0 !important;
     }
 
-    /* Title block. */
+    /* Title: large, light, uppercase. */
     body.single .single-post__title {
-        margin: 0 0 12pt;
-        font-size: 26pt;
-        line-height: 1.1;
+        margin: 0 0 9pt;
+        font-size: 28pt;
+        font-weight: 400;
+        line-height: 1.08;
+        letter-spacing: 0;
+        color: #15191d;
     }
 
+    /* Sub-head: small and bold, then a black rule across the page. */
     body.single .single-post__subhead {
-        margin: 0 0 12pt;
-        font-size: 13pt;
+        margin: 0;
+        padding: 0 0 18pt;
+        max-width: none;
+        font-size: 9.5pt;
+        font-weight: 700;
         line-height: 1.3;
+        border-bottom: 1pt solid #000;
+        color: #000;
     }
 
-    body.single .single-post__meta {
-        padding: 8pt 0 0;
-        font-size: 9pt;
-    }
-
-    body.single .single-post__cat {
-        color: var(--color-dark);
-        text-decoration: none;
-    }
-
-    /* Featured image: shorter, so the intro starts on page one. */
-    body.single .single-post__media {
-        margin: 16pt 0 0;
-        border-radius: 10px;
-        break-inside: avoid;
-    }
-
-    body.single .single-post__media img {
-        max-height: 3.4in;
-    }
-
+    /* Intro: blue, bold, uppercase. */
     body.single .single-post__excerpt {
-        margin: 18pt 0 0;
+        margin: 28pt 0 18pt !important;
     }
 
     body.single .single-post__excerpt p {
-        font-size: 17pt;
-        line-height: 1.15;
-        letter-spacing: -0.3px;
+        margin: 0;
+        font-size: 12pt;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+        color: var(--color-primary);
     }
 
     /* Body copy. */
     body.single .post-content {
-        font-size: 10.5pt;
-        line-height: 1.5;
-        color: var(--color-dark);
+        margin: 0 !important;
+        font-size: 9.5pt;
+        line-height: 1.2;
+        color: #15191d;
     }
 
-    body.single .post-content p,
-    body.single .post-content li {
-        orphans: 3;
-        widows: 3;
+    body.single .post-content p {
+        margin: 0 0 6pt;
+        font-size: 9.5pt;
+        line-height: 1.2;
+        color: #15191d;
+        orphans: 2;
+        widows: 2;
     }
 
+    body.single .post-content a {
+        font-weight: inherit;
+        color: inherit;
+    }
+
+    /* Section headings: small, bold, uppercase, black. */
     body.single .post-content h2 {
-        margin: 22pt 0 10pt;
-        font-size: 19pt;
-        line-height: 1.12;
-        letter-spacing: -0.4px;
+        margin: 22pt 0 6pt;
+        font-size: 9.5pt;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0;
+        color: #000;
         break-after: avoid;
         page-break-after: avoid;
     }
 
     body.single .post-content h3 {
-        margin: 16pt 0 6pt;
-        font-size: 13pt;
+        margin: 14pt 0 5pt;
+        font-size: 9.5pt;
+        font-weight: 700;
         break-after: avoid;
         page-break-after: avoid;
+    }
+
+    /* Plain round bullets, indented like the PDF. */
+    body.single .post-content ul {
+        margin: 0 0 6pt;
+        padding: 0 0 0 0.3in;
+    }
+
+    body.single .post-content ul li,
+    body.single .post-content ol li {
+        margin: 0;
+        padding-left: 0.45in;
+        font-size: 9.5pt;
+        line-height: 1.2;
+        color: #15191d;
+    }
+
+    body.single .post-content ul li::before {
+        content: "";
+        top: 0.42em;
+        left: 0;
+        width: 3.5pt;
+        height: 3.5pt;
+        border-radius: 50%;
+        background: #15191d !important;
     }
 
     body.single .post-content :is(img, figure, blockquote, table) {
@@ -8188,29 +8207,44 @@ body.search .blog-search__btn {
 
     .mcc-reveal__word {
         overflow: visible !important;
+        white-space: normal !important;
     }
 
-    /* Closing card prints as a light panel with dark type and a blue rule on
-       the left. The dark on-screen card turned grey and faint when the browser
-       skipped backgrounds (Safari's default), and forcing a long card onto one
-       page left a blank gap, so it may flow across pages. */
+    /* Closing section: no card, just a blue heading like the intro. */
     body.single .single-post__closing {
-        margin-top: 24pt;
-        padding: 16pt 20pt;
-        border-radius: 0;
-        border-left: 4pt solid var(--color-primary);
-        background: #f2f4f7 !important;
-        color: var(--color-dark) !important;
-        break-inside: auto;
-        page-break-inside: auto;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: none !important;
     }
 
     body.single .single-post__closing h2 {
-        margin: 0 0 10pt;
+        margin: 26pt 0 6pt;
+        font-size: 12pt;
+        font-weight: 700;
         color: var(--color-primary) !important;
     }
 
     body.single .single-post__closing :is(p, li, a, strong) {
-        color: var(--color-dark) !important;
+        color: #15191d !important;
+    }
+}
+
+/* Safari cannot repeat anything on each printed page (no page margin boxes;
+   fixed elements and table footers print once), so it gets the logo once,
+   under the last line of the article. The feature query matches WebKit only. */
+@supports (font: -apple-system-body) {
+    @media print {
+        body.single .single-post__main::after {
+            content: "";
+            display: block;
+            width: 1.2in;
+            height: 0.16in;
+            margin-top: 0.45in;
+            background: url("../images/print/mccollisters-logo.png") no-repeat left top / 1.2in auto;
+            break-before: avoid;
+            page-break-before: avoid;
+        }
     }
 }
