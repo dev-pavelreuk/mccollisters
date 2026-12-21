@@ -8018,24 +8018,12 @@ body.search .blog-search__btn {
    article PDFs McCollister's sends out (e.g. "Common Fitness Installation
    Pitfalls"): US Letter, 1in side margins, no photo or site chrome; a thin
    uppercase title, bold sub-head and black rule; a blue bold intro; small bold
-   uppercase section headings; a blue closing heading; and the McCollister's
-   logo at the bottom left of every page.
+   uppercase section headings and a blue closing heading. No logo.
    Sits at the end of the file so it overrides the screen rules above.
    ========================================================================== */
 @page {
     size: letter;
-    margin: 1in 1in 1.1in;
-
-    /* Logo at the bottom left of every page (Chrome, Edge). Safari has no
-       page margin boxes; see the @supports block at the end. */
-    @bottom-left {
-        content: "";
-        width: 1.2in;
-        height: 0.16in;
-        margin-top: 0.42in;
-        vertical-align: top;
-        background: url("../images/print/mccollisters-logo.png") no-repeat left top / 1.2in auto;
-    }
+    margin: 1in 1in 0.75in;
 }
 
 @media print {
@@ -8228,66 +8216,5 @@ body.search .blog-search__btn {
 
     body.single .single-post__closing :is(p, li, a, strong) {
         color: #15191d !important;
-    }
-}
-
-/* Safari cannot repeat anything on each printed page (no page margin boxes;
-   fixed elements and table footers print once), so it gets the logo once,
-   under the last line of the article. The feature query matches WebKit only.
-   It reuses the header's logo <img>, which is already loaded: Safari only
-   fetches a print-only background image once printing starts, too late for
-   it to appear. Its bottom margin is smaller, since no logo sits there. */
-@supports (font: -apple-system-body) {
-    @page {
-        margin-bottom: 0.75in;
-
-        @bottom-left {
-            content: none;
-        }
-    }
-
-    @media print {
-        body.single {
-            position: relative !important;
-            padding-bottom: 0.5in !important;
-        }
-
-        body.single .site-header {
-            display: block !important;
-            position: absolute !important;
-            top: auto !important;
-            bottom: 0 !important;
-            left: 0 !important;
-            width: auto !important;
-            height: auto !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            transform: none !important;
-            box-shadow: none !important;
-            border: 0 !important;
-            background: transparent !important;
-        }
-
-        body.single .site-header__toggle,
-        body.single .site-navigation,
-        body.single .site-header__actions {
-            display: none !important;
-        }
-
-        body.single .site-header__inner {
-            display: block !important;
-            min-height: 0 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            max-width: none !important;
-        }
-
-        body.single .site-header__branding .custom-logo,
-        body.single .site-header__branding .custom-logo img {
-            display: block;
-            width: 1.2in !important;
-            height: auto !important;
-            max-width: none !important;
-        }
     }
 }
