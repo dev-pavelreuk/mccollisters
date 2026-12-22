@@ -1973,3 +1973,22 @@
         display: none;
     }
 }
+
+/* Let the facility search's suggestion list (.asl-place-results) drop below the
+   hero instead of being cut off at its bottom edge. The hero clips only
+   sideways now (the one-line headline still can't spill out), and the rounded
+   corners are kept by clipping the background slider and gradient instead.
+   z-index lifts the hero, and the list inside it, above the next section. */
+@media (min-width: 956px) {
+    .home-hero {
+        z-index: 5;
+        overflow-x: clip;
+        overflow-y: visible;
+    }
+
+    .home-hero__slider,
+    .home-hero::after {
+        overflow: hidden;
+        border-radius: inherit;
+    }
+}
