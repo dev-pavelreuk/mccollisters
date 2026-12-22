@@ -87,6 +87,7 @@ jobs:
             --exclude='.github' --exclude='.github/**' \
             --exclude='.claude' --exclude='.claude/**' \
             --exclude='node_modules' --exclude='node_modules/**' \
+            --exclude='tools' --exclude='tools/**' \
             --exclude='.DS_Store' \
             -e "$RSH" \
             ./ "$SSH_USER@$SSH_HOST:public/wp-content/themes/mccollisters-custom/"
