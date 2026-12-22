@@ -6,6 +6,11 @@ Run every Monday after plugin/core/theme updates and maintenance:
 node tools/ux-scan/scan.mjs
 ```
 
+**Run it after the caches have settled.** After a NitroPack purge, wait until WP Admin →
+NitroPack no longer shows "Processing … page(s) in the background". Clear Kinsta's cache
+*before* purging NitroPack, otherwise NitroPack rebuilds from Kinsta's stale copy. A scan
+during a rebuild reports unstyled pages and broken images that aren't real.
+
 Needs Node 22+ and Google Chrome; nothing to install. It takes about 10 minutes and
 opens `~/Desktop/mccollisters-ux-scans/<date-time>/report.html` when done
 (screenshots are in `shots/` next to it).

@@ -57,7 +57,7 @@ async function sitemapUrls() {
   for (const m of maps) {
     const xml = await (await fetch(m)).text();
     for (const [, u] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      if (!/\.(jpe?g|png|gif|webp|svg|pdf)$/i.test(u)) urls.add(u.replace(/^https?:\/\/[^/]+/, BASE));
+      if (!/\.(jpe?g|png|gif|webp|svg|pdf|kml|kmz|xml|json|txt|zip|docx?|xlsx?)$/i.test(u)) urls.add(u.replace(/^https?:\/\/[^/]+/, BASE));
     }
   }
   urls.add(`${BASE}/ux-scan-404-probe-${Date.now()}/`);
@@ -147,6 +147,8 @@ const PAGE_CHECKS = `(() => {
     .filter((h) => h.startsWith(location.origin));
 
   return {
+    // Theme stylesheet not applied (e.g. a cache rebuild serving a half-built page): body falls back to the browser's serif font.
+    unstyled: /times|serif$/i.test(getComputedStyle(document.body).fontFamily) && !/sans/i.test(getComputedStyle(document.body).fontFamily),
     title: document.title,
     h1: document.querySelectorAll('h1').length,
     header: vis(document.querySelector('.site-header, header')),
@@ -315,6 +317,7 @@ function issuesFor(r) {
     return out;
   }
   if (r.status && r.status >= 400) add('high', 'http-status', `Page returned ${r.status}`);
+  if (r.unstyled) add('high', 'unstyled', 'Page rendered without the theme styles (if NitroPack was just purged, wait for it to finish and re-run)');
   if (r.critical) add('high', 'wp-critical', 'WordPress "critical error" message on page');
   for (const p of r.php || []) add('high', 'php-notice', p);
   if (r.header === false) add('high', 'no-header', 'Site header not visible');
@@ -370,7 +373,7 @@ async function checkLinks(records) {
   const all = new Set();
   for (const r of records) for (const l of r.links || []) all.add(l);
   const bad = [];
-  const list = [...all].filter((u) => !/\/wp-admin|\/wp-login|\/feed\/?$|\?s=|\/cart|\/my-account/.test(u));
+  const list = [...all].filter((u) => !/ux-scan-404-probe|\/wp-admin|\/wp-login|\/feed\/?$|\?s=|\/cart|\/my-account/.test(u));
   let i = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (i < list.length) {
