@@ -1,7 +1,7 @@
 <?php
 /**
  * CTA cards — two full-bleed image cards shown before the footer on most pages
- * ("We are here to help" / "We have 15 US locations").
+ * ("We are here to help" / "We have locations across the US").
  *
  * Usage (defaults shown below are used when no args are passed):
  *   get_template_part('template-parts/components/cta-cards');
@@ -27,7 +27,7 @@ $mcc_cards = isset($args['cards']) && is_array($args['cards']) ? $args['cards'] 
         'button' => ['label' => __('Talk to an Expert', 'mccollisters'), 'url' => home_url('/talk-to-an-expert/')],
     ],
     [
-        'title'  => __('We have 15<br>US locations', 'mccollisters'),
+        'title'  => __('We have locations<br>across the US', 'mccollisters'),
         'image'  => $mcc_uploads . '2024/11/mccollister-warehousing.jpg',
         'button' => ['label' => __('Find Your Facility', 'mccollisters'), 'url' => home_url('/locations/')],
     ],

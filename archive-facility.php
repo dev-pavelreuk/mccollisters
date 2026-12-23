@@ -25,10 +25,18 @@ $header = [
     // Desktop breaks after "Footprint,"; mobile breaks after "National" and
     // "Local" (see .loc-br--d / .loc-br--m in service.css).
     'title' => 'National<br class="loc-br--m"> Footprint,<br class="loc-br--d"> Local<br class="loc-br--m"> Expertise',
-    'lead'  => 'With 15 premises located strategically across the United States, McCollister’s can provide robust solutions for all your transportation, logistics, and warehousing needs.',
+    'lead'  => 'With facilities located strategically across the United States, McCollister’s can provide robust solutions for all your transportation, logistics, and warehousing needs.',
 ];
 
-$locator_shortcode = '[ASL_STORELOCATOR prompt_location="0" radius_color="#8ba5f9" disable_page_scroll="1"]';
+// Open the map on the whole country rather than the plugin's default
+// (Burlington, NJ at zoom 9). Shortcode attributes override the Agile Store
+// Locator settings. Phones need one zoom level out to fit both coasts;
+// NitroPack caches mobile and desktop separately, so wp_is_mobile() is safe.
+$locator_view = wp_is_mobile()
+    ? 'default_lat="38.5" default_lng="-96.5" zoom="3"'
+    : 'default_lat="39.5" default_lng="-98.35" zoom="4"';
+
+$locator_shortcode = '[ASL_STORELOCATOR prompt_location="0" radius_color="#8ba5f9" disable_page_scroll="1" ' . $locator_view . ']';
 
 $more = [
     'title' => 'More About<br>McCollister’s',

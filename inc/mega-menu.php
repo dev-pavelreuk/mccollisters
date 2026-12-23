@@ -211,7 +211,7 @@ function mcc_menu_promo_panel(): void
  */
 function mcc_render_mobile_locations(): void
 {
-	$states = ['CA', 'FL', 'GA', 'IL', 'MI', 'MO', 'NJ', 'NY', 'PA', 'TX', 'VA'];
+	$states = ['CA', 'FL', 'GA', 'IL', 'MI', 'MO', 'NJ', 'NY', 'TX', 'VA'];
 	?>
 	<div class="site-navigation__locations">
 		<ul>

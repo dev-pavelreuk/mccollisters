@@ -190,7 +190,20 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(9, 13, 18, 1) 0%, rgba(9, 13, 18, 0) 60%, rgba(9, 13, 18, 0) 100%);
+    /* Two layers: the original 60%-wide fade, plus a fixed-width shade behind
+       the copy column (lead is max 620px). The percentage fade alone thinned
+       out under the text at narrower widths, so the intro ran over bright
+       parts of a slide (e.g. the blue car) and became hard to read. */
+    background:
+        linear-gradient(90deg, rgba(9, 13, 18, 0.9) 0, rgba(9, 13, 18, 0.8) 660px, rgba(9, 13, 18, 0) 980px),
+        linear-gradient(90deg, rgba(9, 13, 18, 1) 0%, rgba(9, 13, 18, 0) 60%, rgba(9, 13, 18, 0) 100%);
+}
+
+/* Soft shadow so the white copy holds up on any slide. */
+.home-hero__title,
+.home-hero__lead,
+.home-hero__heading {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 0, 0, 0.4);
 }
 
 /* Content group is vertically centered; the facility box below is pulled out
@@ -1971,6 +1984,12 @@
 @media (max-width: 955px) {
     .home-hero__facility {
         display: none;
+    }
+
+    /* Tablet/mobile: the copy spans the full width of the card, so shade the
+       whole photo evenly instead of only the left side. */
+    .home-hero::after {
+        background: linear-gradient(180deg, rgba(9, 13, 18, 0.55) 0%, rgba(9, 13, 18, 0.78) 100%);
     }
 }
 
