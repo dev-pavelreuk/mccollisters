@@ -28,6 +28,7 @@ CSS_FILES=(
   assets/css/pages
   assets/css/responsive
   assets/css/single-post
+  assets/css/post-print
 )
 
 JS_FILES=(
@@ -35,6 +36,7 @@ JS_FILES=(
   assets/js/components
   assets/js/hero
   assets/js/tracking
+  assets/js/post-print
 )
 
 echo "Minifying CSS (clean-css -O0, order-preserving)…"
@@ -56,7 +58,7 @@ echo "Combining CSS into ${COMBINED}…"
 : > "$COMBINED"
 for f in "${CSS_FILES[@]}"; do
   case "${f##*/}" in
-    single-post) continue ;;   # loaded only on single posts
+    single-post|post-print) continue ;;   # loaded only on single posts
   esac
   printf '/* %s */\n' "${f##*/}" >> "$COMBINED"
   cat "${f}.min.css" >> "$COMBINED"

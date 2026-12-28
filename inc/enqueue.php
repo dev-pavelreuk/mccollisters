@@ -160,3 +160,49 @@ function mcc_enqueue_assets(): void
     }
 }
 add_action('wp_enqueue_scripts', 'mcc_enqueue_assets');
+
+/**
+ * Blog post print styles and Safari pagination, printed inline.
+ *
+ * assets/js/post-print.js switches the print stylesheet on for a moment to
+ * measure the printed layout (Safari ignores @page margins, so the script
+ * starts each printed page itself). A stylesheet NitroPack combines onto its
+ * CDN can't be read that way, so both are printed inline with nitro-exclude,
+ * which also keeps NitroPack from delaying the script until a click: printing
+ * with Cmd+P straight after the page loads still gets the fix.
+ */
+function mcc_post_print_asset(string $relative_path): string
+{
+    $path = MCC_THEME_DIR . mcc_asset_min($relative_path);
+
+    return is_readable($path) ? trim((string) file_get_contents($path)) : '';
+}
+
+function mcc_post_print_styles(): void
+{
+    if (!is_singular('post')) {
+        return;
+    }
+
+    $css = mcc_post_print_asset('/assets/css/post-print.css');
+
+    if ($css !== '') {
+        // Theme file, not user input; </style> can't occur in it.
+        echo '<style id="mcc-post-print" media="print" nitro-exclude>' . $css . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    }
+}
+add_action('wp_head', 'mcc_post_print_styles', 100);
+
+function mcc_post_print_script(): void
+{
+    if (!is_singular('post')) {
+        return;
+    }
+
+    $js = mcc_post_print_asset('/assets/js/post-print.js');
+
+    if ($js !== '') {
+        echo '<script id="mcc-post-print-js" nitro-exclude>' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    }
+}
+add_action('wp_footer', 'mcc_post_print_script', 100);
