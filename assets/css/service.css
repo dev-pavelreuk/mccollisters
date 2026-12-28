@@ -8016,14 +8016,21 @@ body.search .blog-search__btn {
    Single post — print / Save as PDF
    The print share button calls window.print(). The printout matches the
    article PDFs McCollister's sends out (e.g. "Common Fitness Installation
-   Pitfalls"): US Letter, 1in side margins, no photo or site chrome; a thin
-   uppercase title, bold sub-head and black rule; a blue bold intro; small bold
-   uppercase section headings and a blue closing heading. No logo.
+   Pitfalls"): US Letter, 1in margins, the McCollister's logo at the top, no
+   photo or other site chrome; a thin uppercase title, bold sub-head and black
+   rule; a blue bold intro; small bold uppercase section headings and a blue
+   closing heading.
+
+   Margins are split between @page and padding on the content. Browsers drop
+   the @page margin when the print dialog's "Margins" is set to None or
+   Minimum (Chrome remembers that choice), which printed the text almost edge
+   to edge; the padding keeps a real margin either way. box-decoration-break
+   repeats the top/bottom padding on every printed page where supported.
    Sits at the end of the file so it overrides the screen rules above.
    ========================================================================== */
 @page {
     size: letter;
-    margin: 1in 1in 0.75in;
+    margin: 0.5in 0.25in 0.35in;
 }
 
 @media print {
@@ -8035,8 +8042,7 @@ body.search .blog-search__btn {
         print-color-adjust: exact;
     }
 
-    /* Everything that is not the article text. */
-    body.single .site-header,
+    /* Everything that is not the article text (the header stays, for its logo). */
     body.single .site-footer,
     body.single .blog__sidebar,
     body.single .single-post__back,
@@ -8051,8 +8057,61 @@ body.search .blog-search__btn {
         display: none !important;
     }
 
+    /* Logo at the top of the first page: reuse the header's logo (already
+       loaded on screen, so it prints in every browser) and hide the rest. */
+    body.single .site-header {
+        position: static !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0.5in 0.75in 0 !important;
+        background: none !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+
+    body.single .site-header__inner {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    body.single .site-header__toggle,
+    body.single .site-header nav,
+    body.single .site-header__actions,
+    body.single .site-navigation {
+        display: none !important;
+    }
+
+    body.single .site-header__branding,
+    body.single .site-header .custom-logo-link {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body.single .site-header .custom-logo-link {
+        margin: 0 !important;
+    }
+
+    body.single .site-header .custom-logo,
+    body.single .site-header .custom-logo img {
+        display: block !important;
+        width: auto !important;
+        height: 0.32in !important;
+        max-width: none !important;
+    }
+
+    /* Article column: side padding + per-page top/bottom padding (see above). */
+    body.single .site-main {
+        padding: 0.45in 0.75in 0.4in !important;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
     /* One full-width column. */
-    body.single .site-main,
     body.single .svc-section.single-post,
     body.single .svc-section.single-post .svc-section__inner {
         margin: 0 !important;
