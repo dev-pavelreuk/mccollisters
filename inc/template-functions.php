@@ -782,3 +782,25 @@ function mcc_video_schema(string $vimeo_id): void
         wp_json_encode($schema, JSON_UNESCAPED_UNICODE)
     );
 }
+
+/**
+ * The team pages are retired: every team_member entry is a draft and Yoast
+ * keeps them out of search, but the archives still loaded as empty pages.
+ * /leadership/ (the team_member archive, and its feed) and every team_group
+ * page (/team_group/executives/, /team_group/division-leaders/) now return a
+ * real 404, so Google drops them. Single team_member pages already 404 as
+ * drafts; they're included in case one is published again by mistake.
+ * Delete this function to bring the team pages back.
+ */
+function mcc_retired_team_pages_404(): void
+{
+    if (is_admin() || !(is_post_type_archive('team_member') || is_tax('team_group') || is_singular('team_member'))) {
+        return;
+    }
+
+    global $wp_query;
+    $wp_query->set_404();
+    status_header(404);
+    nocache_headers();
+}
+add_action('template_redirect', 'mcc_retired_team_pages_404', 1);
