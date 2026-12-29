@@ -186,10 +186,17 @@ function mcc_post_print_styles(): void
 
     $css = mcc_post_print_asset('/assets/css/post-print.css');
 
-    if ($css !== '') {
-        // Theme file, not user input; </style> can't occur in it.
-        echo '<style id="mcc-post-print" media="print" nitro-exclude>' . $css . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    if ($css === '') {
+        return;
     }
+
+    // The page URL for the printed footer (see @bottom-left in the file),
+    // escaped for a CSS string: no quote, backslash or "<" can break out.
+    $url  = esc_url_raw((string) get_permalink());
+    $css .= '@page{@bottom-left{content:"' . addcslashes(str_replace('<', '%3C', $url), '"\\') . '"}}';
+
+    // Theme file plus an escaped URL; </style> can't occur in it.
+    echo '<style id="mcc-post-print" media="print" nitro-exclude>' . $css . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 add_action('wp_head', 'mcc_post_print_styles', 100);
 
