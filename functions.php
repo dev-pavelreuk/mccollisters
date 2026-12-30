@@ -183,11 +183,44 @@ add_action('wp_footer', function () {
 			});
 		}
 
-		// Check immediately in case the confirmation is already present.
-		check();
+		// Wait for the visitor's cookie consent before sending anything.
+		//
+		// The confirmation page is the response to the form's POST, so it is
+		// never served from NitroPack's cache, and on it gtag.js loads before
+		// Complianz restores the visitor's earlier consent. Events sent in that
+		// gap go out as consent-denied pings (gcs=G100), which GA4 leaves out
+		// of reports and Realtime, so the form events were not being recorded.
+		// Complianz dispatches cmplz_fire_categories once it has applied the
+		// consent; start checking shortly after that, or after the page has
+		// loaded, or after 4 seconds at the latest.
+		var started = false;
 
-		// Continue checking for AJAX confirmation messages.
-		setInterval(check, 500);
+		function start() {
+			if (started) {
+				return;
+			}
+
+			started = true;
+
+			check();
+
+			// Keep checking, for AJAX confirmation messages.
+			setInterval(check, 500);
+		}
+
+		document.addEventListener('cmplz_fire_categories', function () {
+			setTimeout(start, 300);
+		});
+
+		window.addEventListener('load', function () {
+			setTimeout(start, 1500);
+		});
+
+		if (document.readyState === 'complete') {
+			setTimeout(start, 1500);
+		}
+
+		setTimeout(start, 4000);
 
 	})();
 	</script>
