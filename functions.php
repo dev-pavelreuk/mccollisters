@@ -57,6 +57,13 @@ if (!function_exists('mcc_get_theme_option')) {
  *   form 3 (Talk to an Expert) -> general_form_submission
  *   any other form             -> general_form_submission
  *
+ * Forms 2 and 3 also send generate_lead, the GA4 key event the auto transport
+ * quote embed uses, with lead_source "website_form" and form_name. Its
+ * form_page is the page the lead came from, as for the quote embed: here the
+ * first page of the visit, e.g. /fitness/ for a visitor who arrived on a social
+ * landing page and went on to Talk to an Expert. One GA4 report of
+ * generate_lead by form_page then covers auto transport and those pages.
+ *
  * Set window.mccTrackingDebug = true in the console to log pushes while
  * testing (see assets/js/tracking.js, which owns the click-based events).
  */
@@ -68,11 +75,24 @@ add_action('wp_footer', function () {
 		window.dataLayer = window.dataLayer || [];
 		window.gfTrackedForms = window.gfTrackedForms || {};
 
-		// Form ID -> [GA4 event name, human-readable form name].
+		// Form ID -> [GA4 event name, human-readable form name, lead form name].
+		// Forms with a lead form name also send a GA4 generate_lead (a key
+		// event), like the auto transport quote embed in assets/js/tracking.js.
 		var FORMS = {
-			'2': ['contactus_form_submission', 'Contact Us'],
-			'3': ['general_form_submission', 'Talk to an Expert']
+			'2': ['contactus_form_submission', 'Contact Us', 'contact_us'],
+			'3': ['general_form_submission', 'Talk to an Expert', 'talk_to_an_expert']
 		};
+
+		// The first page of this visit (remembered by the wp_head script below),
+		// e.g. /fitness/ for someone who came in from a social post and then
+		// went on to the Talk to an Expert form.
+		function landingPage() {
+			try {
+				return window.sessionStorage.getItem('mccLandingPage') || window.location.pathname;
+			} catch (error) {
+				return window.location.pathname;
+			}
+		}
 
 		function fire(formId) {
 
@@ -87,15 +107,26 @@ add_action('wp_footer', function () {
 
 			var config = FORMS[formId] || ['general_form_submission', 'Gravity Form ' + formId];
 
-			var params = {
+			send(config[0], {
 				form_id: formId,
 				form_name: config[1]
-			};
+			});
+
+			if (config[2]) {
+				send('generate_lead', {
+					lead_source: 'website_form',
+					form_name: config[2],
+					form_page: landingPage()
+				});
+			}
+		}
+
+		function send(name, params) {
 
 			// Route through the shared sender in assets/js/tracking.js, which
 			// picks the right transport (GTM object push vs gtag command).
 			if (typeof window.mccTrack === 'function') {
-				window.mccTrack(config[0], params);
+				window.mccTrack(name, params);
 				return;
 			}
 
@@ -113,19 +144,19 @@ add_action('wp_footer', function () {
 			}
 
 			if (hasGtm) {
-				window.dataLayer.push({
-					event: config[0],
-					form_id: formId,
-					form_name: config[1]
+				var data = { event: name };
+				Object.keys(params).forEach(function (key) {
+					data[key] = params[key];
 				});
+				window.dataLayer.push(data);
 			} else if (typeof window.gtag === 'function') {
-				window.gtag('event', config[0], params);
+				window.gtag('event', name, params);
 			} else {
-				window.dataLayer.push(arguments_of('event', config[0], params));
+				window.dataLayer.push(arguments_of('event', name, params));
 			}
 
 			if (window.mccTrackingDebug) {
-				console.log('[mcc-tracking]', hasGtm ? 'gtm' : 'gtag', config[0], params);
+				console.log('[mcc-tracking]', hasGtm ? 'gtm' : 'gtag', name, params);
 			}
 		}
 
@@ -162,6 +193,20 @@ add_action('wp_footer', function () {
 	</script>
 	<?php
 }, 999);
+
+/**
+ * Remember the first page of each visit, for the form leads above.
+ *
+ * Stored in sessionStorage (this browser tab only, cleared when it closes),
+ * so a lead from the Talk to an Expert or Contact Us form can be credited to
+ * the page the visitor arrived on, such as a social landing page (/fitness/,
+ * /aerospace/, ...). Inline and nitro-exclude so it runs on arrival: NitroPack
+ * delays theme scripts, and a visitor who clicks straight through to the form
+ * would otherwise leave before the landing page was recorded.
+ */
+add_action('wp_head', function () {
+	echo "<script nitro-exclude>try{sessionStorage.getItem('mccLandingPage')||sessionStorage.setItem('mccLandingPage',location.pathname)}catch(e){}</script>\n";
+}, 1);
 
 /**
  * EqualWeb (interdeal) accessibility widget.
